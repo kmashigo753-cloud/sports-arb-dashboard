@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta http-equiv="refresh" content="60" />
+<title>Arb Desk — Live Monitor</title>
+<style>
+:root { color-scheme: dark; --bg:#07100d; --panel:#0e1c16; --panel2:#13251d; --line:#23392e; --text:#e8f3ed; --muted:#8fa79b; --accent:#b8f24b; --good:#7ee787; --bad:#ff7b72; --amber:#ffd166; }
+* { box-sizing: border-box; }
+body { margin:0; background:var(--bg); color:var(--text); font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; line-height:1.45; }
+.wrap { max-width: 1180px; margin: 0 auto; padding: 24px 16px 64px; }
+header { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; margin-bottom:20px; }
+.logo { display:flex; align-items:center; gap:12px; }
+.mark { width:38px; height:38px; border-radius:10px; background:var(--accent); color:#0a140f; display:grid; place-items:center; font-weight:800; }
+h1 { font-size:1.15rem; margin:0; letter-spacing:.04em; }
+.tag { color:var(--muted); font-size:.78rem; }
+.banner { border:1px solid var(--line); background:linear-gradient(180deg,var(--panel2),var(--panel)); border-radius:14px; padding:14px 16px; color:var(--muted); font-size:.85rem; margin-bottom:20px; }
+.banner strong { color:var(--amber); }
+h2 { font-size:.8rem; letter-spacing:.12em; text-transform:uppercase; color:var(--accent); margin:26px 0 10px; }
+.grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(155px,1fr)); gap:12px; }
+.card { background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:14px 16px; min-width:0; }
+.label { color:var(--muted); font-size:.75rem; text-transform:uppercase; letter-spacing:.08em; }
+.value { font-size:1.7rem; font-weight:700; margin:4px 0 2px; overflow-wrap:anywhere; }
+.value.good { color:var(--good); } .value.bad { color:var(--bad); }
+.sub { color:var(--muted); font-size:.78rem; }
+.panel { background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:14px 16px; overflow-x:auto; }
+.spark { width:100%; height:140px; color:var(--accent); display:block; }
+.table-wrap { overflow-x:auto; border:1px solid var(--line); border-radius:14px; background:var(--panel); }
+table { width:100%; border-collapse:collapse; min-width:660px; font-size:.85rem; }
+th { text-align:left; color:var(--muted); font-weight:600; font-size:.72rem; text-transform:uppercase; letter-spacing:.08em; padding:10px 12px; border-bottom:1px solid var(--line); }
+td { padding:10px 12px; border-bottom:1px solid var(--line); vertical-align:top; }
+tr:last-child td { border-bottom:0; }
+.num { text-align:right; white-space:nowrap; }
+.good { color:var(--good); } .bad { color:var(--bad); } .muted { color:var(--muted); font-size:.76rem; }
+.empty { color:var(--muted); text-align:center; padding:18px; }
+.pill { display:inline-block; padding:2px 8px; border-radius:999px; border:1px solid var(--line); font-size:.72rem; text-transform:uppercase; letter-spacing:.06em; }
+.pill.settled, .pill.filled { color:var(--good); border-color:#2c5a3b; }
+.pill.open, .pill.partial { color:var(--amber); border-color:#5a4d2c; }
+.pill.failed, .pill.void, .pill.rejected { color:var(--bad); border-color:#5a2c2c; }
+.logs { display:flex; flex-direction:column; gap:6px; font-size:.82rem; }
+.log { display:flex; gap:10px; border-bottom:1px dashed var(--line); padding-bottom:6px; }
+.log:last-child { border-bottom:0; }
+.log time { color:var(--muted); white-space:nowrap; font-size:.74rem; }
+footer { margin-top:28px; color:var(--muted); font-size:.76rem; }
+@media (max-width: 640px) { .value { font-size:1.35rem; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="logo"><div class="mark">A/</div><div><h1>ARB DESK · MONITOR</h1><div class="tag">Demo desk and real-odds paper ledger</div></div></div>
+  <div class="tag">Page rebuilt 2026-12-23 12:22 UTC · refreshes every 60s</div>
+</header>
+<div class="banner"><strong>Paper monitoring only.</strong> Demo trades use simulated odds and sandbox money. Real-odds trades are paper bets on live bookmaker prices and are not placed with any bookmaker. No real wagers are made.</div>
+
+<h2>Real-odds paper desk</h2>
+<div class="grid">
+<div class="card"><div class="label">Win rate</div><div class="value neutral">—</div><div class="sub">0 won · 0 lost</div></div>
+<div class="card"><div class="label">ROI</div><div class="value neutral">—</div><div class="sub">realised on settled stakes</div></div>
+<div class="card"><div class="label">Realised P&amp;L</div><div class="value good">$0.00</div><div class="sub">0 settled · 0 void</div></div>
+<div class="card"><div class="label">Open bets</div><div class="value neutral">0</div><div class="sub">$0.00 staked</div></div>
+<div class="card"><div class="label">Total bets</div><div class="value neutral">0</div><div class="sub">0 settled</div></div>
+<div class="card"><div class="label">Last scan saved</div><div class="value neutral">—</div><div class="sub">from state/paper-odds.json</div></div>
+</div>
+<h2>Real-odds paper bets</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>Event</th><th>Status</th><th>Legs</th><th class="num">Stake</th><th class="num">Prices</th><th class="num">Profit</th><th class="num">Result</th></tr></thead>
+<tbody><tr><td colspan="7" class="empty">No real-odds paper bets yet. The workflow scans every 15 minutes; trades appear when live arbitrage clears the edge threshold.</td></tr></tbody>
+</table></div>
+
+<h2>Demo desk</h2>
+<div class="grid">
+<div class="card"><div class="label">Equity</div><div class="value neutral">$4802.00</div><div class="sub">started at $5000.00</div></div>
+<div class="card"><div class="label">ROI</div><div class="value bad">−4.0%</div><div class="sub">vs starting bankroll</div></div>
+<div class="card"><div class="label">Realised P&amp;L</div><div class="value good">$0.00</div><div class="sub">0 settled</div></div>
+<div class="card"><div class="label">Win rate</div><div class="value good">—</div><div class="sub">0 won · 0 lost</div></div>
+<div class="card"><div class="label">Open exposure</div><div class="value neutral">$2.00</div><div class="sub">2 open bets</div></div>
+<div class="card"><div class="label">Total bets</div><div class="value neutral">2</div><div class="sub">0 settled</div></div>
+</div>
+<h2>Demo equity history</h2>
+<div class="panel"><svg viewBox="0 0 600 140" preserveAspectRatio="none" class="spark" role="img" aria-label="Equity history"><polyline points="0.0,130.0 600.0,130.0" fill="none" stroke="currentColor" stroke-width="2.5" /></svg></div>
+<h2>Demo bets</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>Event</th><th>Status</th><th>Legs</th><th class="num">Stake</th><th class="num">Target ROI</th><th class="num">Profit</th><th class="num">Ticks</th></tr></thead>
+<tbody><tr>
+<td>Maya Alvarez vs Jelena Novak<div class="muted">Demo Open · Quarterfinal</div></td>
+<td><span class="pill open">open</span></td>
+<td>2 legs</td>
+<td class="num">$1.00</td>
+<td class="num">4.7%</td>
+<td class="num ">—</td>
+<td class="num muted">#1</td>
+</tr><tr>
+<td>Harbor City vs Northgate<div class="muted">Premier Demo League</div></td>
+<td><span class="pill open">open</span></td>
+<td>3 legs</td>
+<td class="num">$1.00</td>
+<td class="num">9.1%</td>
+<td class="num ">—</td>
+<td class="num muted">#1</td>
+</tr></tbody>
+</table></div>
+<h2>Activity log</h2>
+<div class="panel"><div class="logs"><div class="log"><span>Auto-bet #2: $100.00 on Maya Alvarez vs Jelena Novak at +4.74% net (+$4.74 expected across 2 legs).</span></div><div class="log"><span>Auto-bet #1: $100.00 on Harbor City vs Northgate at +9.05% net (+$9.05 expected across 3 legs).</span></div><div class="log"><span>Demo desk started with $5,000.00 across five simulated wallets. No real wagers are placed.</span></div></div></div>
+<footer>Static dashboard generated by scripts/buildDashboard.ts from the repository state files. It is rebuilt by GitHub Actions after each bot run and paper scan.</footer>
+</div>
+</body>
+</html>
